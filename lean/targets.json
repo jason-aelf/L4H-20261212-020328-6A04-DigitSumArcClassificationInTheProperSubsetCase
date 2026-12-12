@@ -24,6 +24,30 @@
           "value": "这项分类通过有限的余数计算，精确确定出弧集合缺失了最大公因数的哪些正倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded as an endpoint or arc witness and retained as the initial residue. Equality with the comparison set and greatest common divisor one are outside the source question. The cutoff branch includes the cutoff itself.",
+        "correspondence": {
+          "conclusion": "For each positive endpoint the target asks for membership if and only if the greatest common divisor divides the endpoint and either the endpoint reaches the stated cutoff or zero belongs to the residue set after exactly that many steps.",
+          "correspondence": "The natural number binders and positivity guards recover the paper domains. The recursive sets compute modular sums of exactly the required length. The bounded exceptions and the tail together specify membership throughout the positive integers.",
+          "definitions": "Page two defines an arc by a positive multiple of the starting integer. Page three and the examples specify the full base digit sum. Equation Ten supplies the set of positive multiples of the greatest common divisor.",
+          "hypotheses": "The base is an integer at least two and the starting integer is positive. Strict inclusion expresses the failure of equality once the divisibility containment from the first part of Theorem One has been imposed.",
+          "reviewer": "site-review-t4R3emrcX0srzDFRbA7Y5UmmUbM1iABUBwtwCDPYCqI",
+          "scope": "This is the proper subset classification requested in Question Two. The residue predicate and cutoff are explicit choices of the formalization. Question One concerns the equality case, Question Three concerns infinitude and density, and Question Four concerns the largest missing value in the coprime case.",
+          "source_statement": "Question Two on page ten of the first arXiv version asks to determine every element of the outgoing digit sum arc set when the greatest common divisor exceeds one and equality in Equation Ten fails."
+        },
+        "dependencies": "The frozen target imports Mathlib and states the residue calculation directly. The first part of Theorem One explains the divisibility containment, and the fixed Trureturing cofiniteness lemma supplies contextual credit for qualitative saturation.",
+        "domains": "The base, starting integer, proposed endpoint and arc witness range over natural numbers with the appropriate lower bounds. Powers and their modular sums are computed in the natural numbers with a positive modulus.",
+        "evidence": {
+          "audit_sha256": "a42ce9d2d8a28ed686cf3910db3be619eb374545d452c3a60099523aed2ab42e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "372f48d9b50399d1acb8e491c82011b9a4e547065bc4ddd92f336af28c5d66ac"
+        },
+        "nonvacuity": "The paper gives a genuine strict inclusion in decimal base with starting integer thirty three. Three divides all outgoing values, while three itself is absent. Six is attained by the starting integer.",
+        "preparer": "site-publication-3760b91ebc30f0294a391301a176f913e882c97a",
+        "reviewer": "site-review-t4R3emrcX0srzDFRbA7Y5UmmUbM1iABUBwtwCDPYCqI",
+        "source_sha256": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f",
+        "target_digest": "8408997ec7ceb0e79b6679f71cbbb0613f083326b935e726e3d5315048d200df"
+      },
       "source": {
         "authors": [
           "Phakhinkon Napp Phunphayap",
@@ -36,7 +60,7 @@
         "revision": "3760b91ebc30f0294a391301a176f913e882c97a",
         "sha256": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8408997ec7ceb0e79b6679f71cbbb0613f083326b935e726e3d5315048d200df"
     }
   }
