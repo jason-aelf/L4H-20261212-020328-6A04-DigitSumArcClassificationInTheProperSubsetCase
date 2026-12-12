@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-020328-6A04-DigitSumArcClassificationInTheProperSubsetCase",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine exactly which positive integers belong to $\\operatorname{Out}(s_b,n)$ under the proper-subset hypothesis below. Give a criterion in terms of $b,n,u$ that decides membership for every positive integer $u$.\n\nTo express the classification as a finite calculation, put $T=n\\,s_b(n)$ and define\n$$A=\\{b^{n+i}\\bmod n: 0\\le i<n\\},\\qquad\nR_0=\\{0\\},\\qquad\nR_{j+1}=\\{(r+a)\\bmod n:r\\in R_j,\\ a\\in A\\}\\quad(j\\ge 0).$$\nProve that for every integer $u>0$,\n$$u\\in\\operatorname{Out}(s_b,n)\n\\quad\\Longleftrightarrow\\quad\nd\\mid u\\ \\text{ and }\\ \\bigl(u\\ge T\\ \\text{ or }\\ 0\\in R_u\\bigr).$$\nEquivalently, determine the missing positive multiples of $d$ by testing $0\\in R_u$ for each such multiple below $T$.",
+          "title": "Phunphayap, Noppakaew and Pongsriiam’s Question Two on the exact set of outgoing digit-sum arcs",
+          "value": "The classification determines exactly which positive multiples of the greatest common divisor are missing from the outgoing arc set, using a finite residue computation."
+        },
+        "zh": {
+          "statement": "在下述真包含条件下，完全确定哪些正整数属于 $\\operatorname{Out}(s_b,n)$。给出只依赖 $b,n,u$ 的判据，判定每个正整数 $u$ 是否可达。\n\n为将这一分类表达成有限计算，令 $T=n\\,s_b(n)$ 并定义\n$$A=\\{b^{n+i}\\bmod n: 0\\le i<n\\},\\qquad\nR_0=\\{0\\},\\qquad\nR_{j+1}=\\{(r+a)\\bmod n:r\\in R_j,\\ a\\in A\\}\\quad(j\\ge 0).$$\n证明对每个正整数 $u$，\n$$u\\in\\operatorname{Out}(s_b,n)\n\\quad\\Longleftrightarrow\\quad\nd\\mid u\\ \\text{ 且 }\\ \\bigl(u\\ge T\\ \\text{ 或 }\\ 0\\in R_u\\bigr).$$\n等价地，逐一检验小于 $T$ 的 $d$ 的正倍数 $u$ 是否满足 $0\\in R_u$，即可确定 $d$ 的哪些正倍数不可达。",
+          "title": "Phunphayap、Noppakaew 和 Pongsriiam 关于数位和出弧集合精确分类的第 2 问",
+          "value": "这项分类通过有限的余数计算，精确确定出弧集合缺失了最大公因数的哪些正倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Phakhinkon Napp Phunphayap",
+          "Passawan Noppakaew",
+          "Prapanpong Pongsriiam"
+        ],
+        "locator": "Section Three, Question Two, page ten of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Phunphayap, Noppakaew and Pongsriiam posed the question, proved the divisibility restriction, and exhibited a proper subset. Trureturing proved that every sufficiently large positive multiple of the greatest common divisor is reachable.",
+        "revision": "3760b91ebc30f0294a391301a176f913e882c97a",
+        "sha256": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f"
+      },
+      "state": "preparing",
+      "target_digest": "8408997ec7ceb0e79b6679f71cbbb0613f083326b935e726e3d5315048d200df"
+    }
+  }
 }
