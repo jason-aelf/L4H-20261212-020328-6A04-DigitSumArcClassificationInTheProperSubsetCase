@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A positive starting integer keeps the modulus valid. The later greatest common divisor hypothesis excludes the base two and starting integer one cases.",
+      "clause": "base-and-start",
+      "conclusion": "Every such pair of parameters that satisfies the proper subset hypotheses is subject to the same classification.",
+      "definitions": "The positive integers of the paper are represented by natural numbers with explicit lower bounds at their uses.",
+      "dependencies": "The base and starting integer are parameters of the target and determine the digit operation and the modulus.",
+      "hypotheses": "The base is at least two and the starting integer is at least one, as in the paper and the frozen assumptions.",
+      "nonvacuity": "The decimal base with starting integer thirty three meets the parameter bounds and the proper subset hypotheses.",
+      "quantifiers": "The universal base and starting integer occur before both the proper subset hypotheses and the endpoint quantifier.",
+      "scope_and_credit": "The ranges come from the Phunphayap, Noppakaew and Pongsriiam definitions and the opening of Question One on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero endpoint and zero witness are excluded. The units digit is counted, as required by the examples on page three.",
+      "clause": "gcd-and-positive-sets",
+      "conclusion": "The two Lean sets express the outgoing set on page two and the comparison set on the right of Equation Ten.",
+      "definitions": "The two sets store the full digit sum values of positive multiples and the positive multiples of the greatest common divisor, respectively.",
+      "dependencies": "The digit list is summed in full and the greatest common divisor uses the base decreased by one and the starting integer.",
+      "hypotheses": "The witness must be positive and divisible by the starting integer. Its full digit sum must equal the endpoint.",
+      "nonvacuity": "The starting integer is a positive witness for its own positive digit sum and the greatest common divisor divides that sum.",
+      "quantifiers": "The endpoint ranges over positive integers, and outgoing membership uses an existential positive multiple of the fixed starting integer.",
+      "scope_and_credit": "The outgoing arc definition and the examples determining the digit sum convention are from the original paper on pages two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality examples such as decimal base with starting integer three do not enter the classification.",
+      "clause": "proper-subset",
+      "conclusion": "These guards select exactly the proper subset branch in Question Two after applying the first part of Theorem One.",
+      "definitions": "Strict inclusion consists of containment of the outgoing set in the comparison set together with inequality of the sets.",
+      "dependencies": "The first part of Theorem One supplies containment for all admissible parameters, so spelling it out preserves the source domain.",
+      "hypotheses": "The greatest common divisor exceeds one, containment holds, and equality with the positive multiples fails.",
+      "nonvacuity": "Decimal base with starting integer thirty three has greatest common divisor three and misses the candidate three.",
+      "quantifiers": "Each fixed base and starting integer is classified under the restriction on its greatest common divisor and its outgoing set.",
+      "scope_and_credit": "The three authors ask about this strict inclusion in Question Two and exhibit both possibilities in Examples Four and Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first offset is zero and the final offset is one less than the starting integer. No coprimality of the base and modulus is assumed.",
+      "clause": "power-residues",
+      "conclusion": "Lean uses the full finite range of offsets starting at zero and forms a set image, so repeated residues have a single membership value.",
+      "definitions": "The finite set contains the residues modulo the starting integer of consecutive base powers beginning at the exponent equal to the starting integer.",
+      "dependencies": "The power image provides the allowed increments for every step of the residue recurrence stated in the frozen manuscript.",
+      "hypotheses": "The starting integer is positive, and the base is at least two. The surrounding proper subset assumptions still apply.",
+      "nonvacuity": "The finite range contains zero because the starting integer is positive, so the image of the power map is nonempty.",
+      "quantifiers": "The image ranges over every natural index less than the starting integer for each eligible choice of parameters.",
+      "scope_and_credit": "The finite power set is introduced in the frozen formulation as a way to answer the classification requested in Question Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero step allows the zero residue. A successor step adds one residue even when two or more choices produce the same result.",
+      "clause": "residue-recurrence",
+      "conclusion": "The Lean recursion records residues attainable after exactly the specified number of additions, with no restriction against reusing a residue.",
+      "definitions": "The initial set contains only zero. A successor set is the union of images obtained by adding one allowed residue and reducing modulo the starting integer.",
+      "dependencies": "The recursion uses the preceding power residue set and the finite union and image operations on natural number residues.",
+      "hypotheses": "All residue arithmetic uses the same positive modulus and the same power residue set fixed by the base and starting integer.",
+      "nonvacuity": "The initial singleton and the nonempty increment set provide residues at every step of the recursion.",
+      "quantifiers": "The recurrence applies at every natural step. Each next residue arises from a current residue and one allowed power residue.",
+      "scope_and_credit": "The recurrence belongs to the proposed formalization of Question Two and has no role in the statement of the original Question Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive endpoints below the cutoff require the residue test. At the cutoff the divisibility condition remains in force.",
+      "clause": "explicit-threshold",
+      "conclusion": "The cutoff given in the frozen manuscript is the one used by the Lean membership test, whose upper branch includes the cutoff.",
+      "definitions": "The cutoff is the starting integer multiplied by the full digit sum of that same integer in the chosen base.",
+      "dependencies": "The cutoff is computed directly from the starting integer and its digit list. The fixed background theorem gives only an existential cutoff.",
+      "hypotheses": "The chosen base is at least two, and the positive starting integer has a positive sum of digits in that base.",
+      "nonvacuity": "In the decimal example with starting integer thirty three, the cutoff is one hundred ninety eight and the missing candidate three is below it.",
+      "quantifiers": "The cutoff is fixed for each base and starting integer before the target quantifies over the proposed positive endpoint.",
+      "scope_and_credit": "The exact cutoff is a proof obligation of this formulation of Question Two. Trureturing is credited for qualitative saturation in its work on Question Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below the cutoff a positive multiple is missing exactly when its residue set lacks zero. At or above the cutoff a positive multiple must occur.",
+      "clause": "membership-biconditional",
+      "conclusion": "An outgoing endpoint must satisfy the test, and each positive endpoint passing the test must admit an outgoing witness. This decides membership throughout the positive integers.",
+      "definitions": "Outgoing membership is tested against divisibility and the disjunction of the cutoff condition with zero membership in the residue set at that endpoint.",
+      "dependencies": "The biconditional uses the outgoing set definition, the greatest common divisor, the specified cutoff and the residue recurrence. Both implications are obligations of the frozen target.",
+      "hypotheses": "The cutoff branch and the explicit residue branch both apply under the same strict inclusion conditions, and both retain divisibility.",
+      "nonvacuity": "In the decimal example with starting integer thirty three the test must distinguish the missing multiple three from the attained multiple six.",
+      "quantifiers": "The single biconditional is asserted for every positive endpoint after fixing any base and starting integer satisfying the hypotheses.",
+      "scope_and_credit": "The biconditional answers the original element by element question. The density and infinitude settlement for Question Three covers a different statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "372f48d9b50399d1acb8e491c82011b9a4e547065bc4ddd92f336af28c5d66ac",
+  "repository": "lean4human/L4H-20261212-020328-6A04-DigitSumArcClassificationInTheProperSubsetCase",
+  "reviewer_operation": "site-review-t4R3emrcX0srzDFRbA7Y5UmmUbM1iABUBwtwCDPYCqI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the complete original classification request. It quantifies over every eligible base and starting integer, uses the source definition of a positive outgoing arc, reproduces the comparison set in Equation Ten and assumes the proper subset branch of Question Two. Its two way predicate decides every positive endpoint, including points at and above the stated cutoff and all smaller candidates. The cutoff and residue recurrence make the requested classification precise. The source paper supplies the problem and its preliminary results. The fixed Trureturing result resolves Question Three and gives background on qualitative saturation.",
+  "source_digest": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f",
+  "target_id": "proposition"
+}
