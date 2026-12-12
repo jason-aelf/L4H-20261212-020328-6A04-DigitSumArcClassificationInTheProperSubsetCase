@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b\\ge 2$ and $n\\ge 1$ be integers, and let $s_b(N)$ be the sum of all base-$b$ digits of $N$, including the units digit. Put $d=\\gcd(b-1,n)$ and let $\\mathbb{Z}_{>0}$ denote the positive integers. Define",
+      "id": "base-and-start",
+      "lean_fragment": "  ∀ b n : ℕ, 2 ≤ b → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b\\ge 2$ and $n\\ge 1$ be integers, and let $s_b(N)$ be the sum of all base-$b$ digits of $N$, including the units digit. Put $d=\\gcd(b-1,n)$ and let $\\mathbb{Z}_{>0}$ denote the positive integers. Define\n$$\\operatorname{Out}(s_b,n)=\\{u\\in\\mathbb{Z}_{>0}:\\exists N\\in\\mathbb{Z}_{>0},\\ n\\mid N\\ \\text{ and }\\ s_b(N)=u\\},\\qquad\nM_d=\\{u\\in\\mathbb{Z}_{>0}:d\\mid u\\}.$$",
+      "id": "gcd-and-positive-sets",
+      "lean_fragment": "    let d := Nat.gcd (b - 1) n\n    let out : Set ℕ :=\n      {u | 0 < u ∧ ∃ N : ℕ, 0 < N ∧ n ∣ N ∧ (Nat.digits b N).sum = u}\n    let multiples : Set ℕ := {u | 0 < u ∧ d ∣ u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $d>1$ and $\\operatorname{Out}(s_b,n)\\subsetneq M_d$.",
+      "id": "proper-subset",
+      "lean_fragment": "    1 < d → out ⊆ multiples → out ≠ multiples →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To express the classification as a finite calculation, put $T=n\\,s_b(n)$ and define\n$$A=\\{b^{n+i}\\bmod n: 0\\le i<n\\},\\qquad",
+      "id": "power-residues",
+      "lean_fragment": "      let powerResidues := (Finset.range n).image (fun i => b ^ (n + i) % n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_0=\\{0\\},\\qquad\nR_{j+1}=\\{(r+a)\\bmod n:r\\in R_j,\\ a\\in A\\}\\quad(j\\ge 0).$$",
+      "id": "residue-recurrence",
+      "lean_fragment": "      let residueSums : ℕ → Finset ℕ :=\n        Nat.rec (motive := fun _ => Finset ℕ) {0}\n          (fun _ sums => sums.biUnion (fun r => powerResidues.image (fun a => (r + a) % n)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To express the classification as a finite calculation, put $T=n\\,s_b(n)$ and define",
+      "id": "explicit-threshold",
+      "lean_fragment": "      let threshold := n * (Nat.digits b n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $u>0$,\n$$u\\in\\operatorname{Out}(s_b,n)\n\\quad\\Longleftrightarrow\\quad\nd\\mid u\\ \\text{ and }\\ \\bigl(u\\ge T\\ \\text{ or }\\ 0\\in R_u\\bigr).$$\nEquivalently, determine the missing positive multiples of $d$ by testing $0\\in R_u$ for each such multiple below $T$.",
+      "id": "membership-biconditional",
+      "lean_fragment": "      ∀ u : ℕ, 0 < u → (u ∈ out ↔ d ∣ u ∧ (threshold ≤ u ∨ 0 ∈ residueSums u))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3760b91ebc30f0294a391301a176f913e882c97a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen formulation asks for a finite residue calculation that decides reachability for every positive integer. At and above a specified cutoff, every positive multiple of the greatest common divisor is required to be reachable. Below the cutoff, the recurrence must decide each remaining candidate.",
+      "credit": "Phakhinkon Napp Phunphayap, Passawan Noppakaew and Prapanpong Pongsriiam posed Question Two, proved the divisibility restriction and gave an example of strict inclusion. Trureturing separately established eventual reachability for sufficiently large positive multiples while answering Question Three. The explicit cutoff and residue test are part of this formulation of Question Two.",
+      "motivation": "The outgoing arcs record which positive digit sums can occur among positive multiples of a given integer. In the proper subset case, the greatest common divisor gives a divisibility restriction and leaves some of its positive multiples missing.",
+      "statement": "Determine exactly which positive integers belong to $\\operatorname{Out}(s_b,n)$ under the proper-subset hypothesis below. Give a criterion in terms of $b,n,u$ that decides membership for every positive integer $u$.\n\nTo express the classification as a finite calculation, put $T=n\\,s_b(n)$ and define\n$$A=\\{b^{n+i}\\bmod n: 0\\le i<n\\},\\qquad\nR_0=\\{0\\},\\qquad\nR_{j+1}=\\{(r+a)\\bmod n:r\\in R_j,\\ a\\in A\\}\\quad(j\\ge 0).$$\nProve that for every integer $u>0$,\n$$u\\in\\operatorname{Out}(s_b,n)\n\\quad\\Longleftrightarrow\\quad\nd\\mid u\\ \\text{ and }\\ \\bigl(u\\ge T\\ \\text{ or }\\ 0\\in R_u\\bigr).$$\nEquivalently, determine the missing positive multiples of $d$ by testing $0\\in R_u$ for each such multiple below $T$.",
+      "title": "Phunphayap, Noppakaew and Pongsriiam’s Question Two on the exact set of outgoing digit-sum arcs"
+    },
+    "zh": {
+      "contribution": "冻结命题要求用有限的余数递推判定每个正整数是否可达。达到指定阈值后，最大公因数的每个正倍数都应可达。小于阈值的候选值由递推逐一判定。",
+      "credit": "Phakhinkon Napp Phunphayap、Passawan Noppakaew 和 Prapanpong Pongsriiam 提出了第二问，证明了整除限制，并给出真包含的例子。Trureturing 在解答第三问时证明了最大公因数的充分大的正倍数均可达。具体阈值和余数判据属于本次对第二问的形式化表述。",
+      "motivation": "数位和出弧记录给定整数的正倍数可以取到哪些正数位和。在真包含情形，最大公因数给出整除限制，而且它的一些正倍数仍然不可达。",
+      "statement": "在下述真包含条件下，完全确定哪些正整数属于 $\\operatorname{Out}(s_b,n)$。给出只依赖 $b,n,u$ 的判据，判定每个正整数 $u$ 是否可达。\n\n为将这一分类表达成有限计算，令 $T=n\\,s_b(n)$ 并定义\n$$A=\\{b^{n+i}\\bmod n: 0\\le i<n\\},\\qquad\nR_0=\\{0\\},\\qquad\nR_{j+1}=\\{(r+a)\\bmod n:r\\in R_j,\\ a\\in A\\}\\quad(j\\ge 0).$$\n证明对每个正整数 $u$，\n$$u\\in\\operatorname{Out}(s_b,n)\n\\quad\\Longleftrightarrow\\quad\nd\\mid u\\ \\text{ 且 }\\ \\bigl(u\\ge T\\ \\text{ 或 }\\ 0\\in R_u\\bigr).$$\n等价地，逐一检验小于 $T$ 的 $d$ 的正倍数 $u$ 是否满足 $0\\in R_u$，即可确定 $d$ 的哪些正倍数不可达。",
+      "title": "Phunphayap、Noppakaew 和 Pongsriiam 关于数位和出弧集合精确分类的第 2 问"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-020328-6A04-DigitSumArcClassificationInTheProperSubsetCase",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded as an endpoint or arc witness and retained as the initial residue. Equality with the comparison set and greatest common divisor one are outside the source question. The cutoff branch includes the cutoff itself.",
+    "correspondence": {
+      "conclusion": "For each positive endpoint the target asks for membership if and only if the greatest common divisor divides the endpoint and either the endpoint reaches the stated cutoff or zero belongs to the residue set after exactly that many steps.",
+      "correspondence": "The natural number binders and positivity guards recover the paper domains. The recursive sets compute modular sums of exactly the required length. The bounded exceptions and the tail together specify membership throughout the positive integers.",
+      "definitions": "Page two defines an arc by a positive multiple of the starting integer. Page three and the examples specify the full base digit sum. Equation Ten supplies the set of positive multiples of the greatest common divisor.",
+      "hypotheses": "The base is an integer at least two and the starting integer is positive. Strict inclusion expresses the failure of equality once the divisibility containment from the first part of Theorem One has been imposed.",
+      "reviewer": "site-review-t4R3emrcX0srzDFRbA7Y5UmmUbM1iABUBwtwCDPYCqI",
+      "scope": "This is the proper subset classification requested in Question Two. The residue predicate and cutoff are explicit choices of the formalization. Question One concerns the equality case, Question Three concerns infinitude and density, and Question Four concerns the largest missing value in the coprime case.",
+      "source_statement": "Question Two on page ten of the first arXiv version asks to determine every element of the outgoing digit sum arc set when the greatest common divisor exceeds one and equality in Equation Ten fails."
+    },
+    "dependencies": "The frozen target imports Mathlib and states the residue calculation directly. The first part of Theorem One explains the divisibility containment, and the fixed Trureturing cofiniteness lemma supplies contextual credit for qualitative saturation.",
+    "domains": "The base, starting integer, proposed endpoint and arc witness range over natural numbers with the appropriate lower bounds. Powers and their modular sums are computed in the natural numbers with a positive modulus.",
+    "nonvacuity": "The paper gives a genuine strict inclusion in decimal base with starting integer thirty three. Three divides all outgoing values, while three itself is absent. Six is attained by the starting integer.",
+    "preparer": "site-publication-3760b91ebc30f0294a391301a176f913e882c97a",
+    "reviewer": "site-review-t4R3emrcX0srzDFRbA7Y5UmmUbM1iABUBwtwCDPYCqI",
+    "source_sha256": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f",
+    "target_digest": "8408997ec7ceb0e79b6679f71cbbb0613f083326b935e726e3d5315048d200df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Phakhinkon Napp Phunphayap",
+      "Passawan Noppakaew",
+      "Prapanpong Pongsriiam"
+    ],
+    "locator": "Section Three, Question Two, page ten of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Phunphayap, Noppakaew and Pongsriiam posed the question, proved the divisibility restriction, and exhibited a proper subset. Trureturing proved that every sufficiently large positive multiple of the greatest common divisor is reachable.",
+    "revision": "3760b91ebc30f0294a391301a176f913e882c97a",
+    "sha256": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f"
+  },
+  "source_digest": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f",
+  "sources": {
+    "README.md": {
+      "sha256": "518cbac27d135a2fcd35c5e1588907b91822e18894a5e186f83d450f2c8ec96f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ b n : ℕ, 2 ≤ b → 1 ≤ n →\n    let d := Nat.gcd (b - 1) n\n    let out : Set ℕ :=\n      {u | 0 < u ∧ ∃ N : ℕ, 0 < N ∧ n ∣ N ∧ (Nat.digits b N).sum = u}\n    let multiples : Set ℕ := {u | 0 < u ∧ d ∣ u}\n    1 < d → out ⊆ multiples → out ≠ multiples →\n      let powerResidues := (Finset.range n).image (fun i => b ^ (n + i) % n)\n      let residueSums : ℕ → Finset ℕ :=\n        Nat.rec (motive := fun _ => Finset ℕ) {0}\n          (fun _ sums => sums.biUnion (fun r => powerResidues.image (fun a => (r + a) % n)))\n      let threshold := n * (Nat.digits b n).sum\n      ∀ u : ℕ, 0 < u → (u ∈ out ↔ d ∣ u ∧ (threshold ≤ u ∨ 0 ∈ residueSums u))\n",
+    "state": "preparing",
+    "target_digest": "8408997ec7ceb0e79b6679f71cbbb0613f083326b935e726e3d5315048d200df"
+  },
+  "target_id": "proposition"
+}
